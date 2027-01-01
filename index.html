@@ -27,10 +27,12 @@
       <path d="M12 3v18M3 12h18" stroke-width="1.2"/></g>
     <rect x="9.5" y="9.5" width="5" height="5" fill="currentColor"/>
   </symbol>
+  <!-- 箭头方向修正：原包左上箭头配顺时针大弧，头部指向与弧旋转相反；
+       水平镜像（x'=24-x，sweep 1→0）后为右上箭头 + 逆时针回环，符合 ПОВТОР 重播语义。 -->
   <symbol id="i-replay" viewBox="0 0 24 24">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter">
-      <path d="M4 9V4h5"/><path d="M4.6 4.6A9 9 0 1 1 3 13"/></g>
-    <path d="M4 4 9 4 9 9Z" fill="currentColor" opacity=".5"/>
+      <path d="M20 9V4h-5"/><path d="M19.4 4.6A9 9 0 1 0 21 13"/></g>
+    <path d="M20 4 15 4 15 9Z" fill="currentColor" opacity=".5"/>
   </symbol>
   <symbol id="i-cruise" viewBox="0 0 24 24">
     <g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/>
