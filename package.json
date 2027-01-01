@@ -1,0 +1,30 @@
+{
+  "name": "retrofuture",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ОРБИТА-77 · 复古未来主义交互桌面屏保（Vite + React + TypeScript + 实验田 M3E drop-in）",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "verify:engine": "node scripts/port-engine.mjs --check && node scripts/verify-assets.mjs",
+    "verify:dropin": "node src/drop-in/verify.mjs",
+    "verify:browser": "node scripts/verify-browser.mjs",
+    "port:engine": "node scripts/port-engine.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0"
+  }
+}

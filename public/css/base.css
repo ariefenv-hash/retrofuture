@@ -1,0 +1,111 @@
+/* base.css — 底色、图框、标签层、转场 */
+:root{
+  --paper:#e9e3d4; --paper2:#ded7c4; --ink:#141310; --ink2:#2b2823;
+  --concrete:#cfc7b3; --grey:#8f8879; --line:#b6ae99;
+  --red:#cf2b1d; --red2:#a82015; --gold:#c8a23c; --white:#f4efe1;
+  /* 线上张力字体 × 复古印刷中文：所有中文一律落到汇文港黑 */
+  --display:"Unbounded","Huiwen-HKHei",sans-serif;      /* 900 几何展示 */
+  --cond:"Oswald","Huiwen-HKHei",sans-serif;             /* 700 浓缩海报 */
+  --mono:"IBM Plex Mono","Huiwen-HKHei",monospace;       /* 700 机械等宽 */
+  --zh:"Huiwen-HKHei","Oswald",sans-serif;               /* 400 汇文港黑 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;width:100%;overflow:hidden}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--mono);font-weight:700;
+  font-synthesis-weight:none;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+#stage{position:fixed;inset:0;display:block;z-index:1;touch-action:none;cursor:crosshair}
+#labels{position:fixed;inset:0;z-index:12;pointer-events:none}
+
+/* —— 编号标签：2D 排版锚点 → 3D 物件挂点 —— */
+.lbl{
+  position:absolute;left:0;top:0;will-change:transform;
+  display:flex;align-items:center;gap:3px;
+  font:700 9px/1 var(--mono);letter-spacing:.02em;
+  color:var(--ink);opacity:0;transform-origin:0 0;
+  pointer-events:auto;cursor:pointer;
+  transition:opacity .35s ease,color .2s ease;
+  white-space:nowrap;
+}
+.lbl.show{opacity:.78}
+.lbl i{display:block;width:9px;height:1px;background:var(--ink);opacity:.6}
+.lbl b{font-weight:700;background:var(--paper);padding:1px 2px;border:1px solid rgba(20,19,16,.35)}
+.lbl span{display:none;font-size:8px;letter-spacing:.06em;background:var(--ink);color:var(--paper);padding:2px 4px}
+.lbl.on{opacity:1;z-index:3}
+.lbl.on b{background:var(--red);color:var(--white);border-color:var(--red)}
+.lbl.on span{display:block}
+.lbl.vol{font-size:8px}
+.lbl.vol i{width:5px}
+.lbl.vol b{border-color:rgba(20,19,16,.22);background:rgba(233,227,212,.82)}
+
+/* —— 图框 —— */
+.frame{position:fixed;inset:14px;z-index:8;pointer-events:none}
+.edge{position:absolute;background:var(--ink);opacity:.55}
+.e-t,.e-b{left:0;right:0;height:1px}
+.e-t{top:0}.e-b{bottom:0}
+.e-l,.e-r{top:0;bottom:0;width:1px}
+.e-l{left:0}.e-r{right:0}
+.corner{position:absolute;width:9px;height:9px;background:var(--red)}
+.c-tl{top:-3px;left:-3px}.c-tr{top:-3px;right:-3px}
+.c-bl{bottom:-3px;left:-3px}.c-br{bottom:-3px;right:-3px}
+.fnum{position:absolute;font:8px/1 var(--mono);letter-spacing:.3em;color:var(--ink);opacity:.55}
+.fn-t{top:6px;left:50%;transform:translateX(-50%)}
+.fn-l{top:50%;left:6px;transform:rotate(-90deg) translateX(-50%);transform-origin:0 0}
+
+/* —— 侧边竖排 —— */
+.vert{
+  position:fixed;z-index:9;writing-mode:vertical-rl;
+  font:700 10px/1 var(--cond);letter-spacing:.42em;
+  color:var(--ink);opacity:.62;pointer-events:none;
+}
+.vert-l{left:22px;top:50%;transform:translateY(-50%) rotate(180deg)}
+.vert-r{right:22px;top:50%;transform:translateY(-50%)}
+
+/* —— 转场：构成主义红楔扫场 —— */
+#wipe{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+#wipe i{
+  position:absolute;top:-15%;left:-55%;width:58%;height:130%;
+  background:var(--red);
+  clip-path:polygon(0 0,58% 0,100% 100%,42% 100%);
+  transform:translateX(-30%);opacity:0;
+}
+#wipe i::after{
+  content:"";position:absolute;top:0;bottom:0;left:58%;width:3px;background:var(--ink);opacity:.5;
+}
+#wipe b{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);
+  font:700 clamp(38px,9vw,120px)/1 var(--display);letter-spacing:.06em;
+  color:var(--paper);opacity:0;mix-blend-mode:difference;white-space:nowrap;
+}
+#wipe.go i{animation:wipeSlide 1.25s cubic-bezier(.72,0,.28,1) forwards}
+#wipe.go b{animation:wipeWord 1.0s ease-out forwards}
+@keyframes wipeSlide{
+  0%{transform:translateX(-30%);opacity:1}
+  55%{transform:translateX(180%);opacity:1}
+  100%{transform:translateX(280%);opacity:0}
+}
+@keyframes wipeWord{
+  0%{opacity:0;letter-spacing:.3em}
+  35%{opacity:.9;letter-spacing:.06em}
+  100%{opacity:0;letter-spacing:0}
+}
+
+/* —— 载入 —— */
+#boot{
+  position:fixed;inset:0;z-index:90;background:var(--paper);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  transition:opacity .7s ease,visibility .7s;
+}
+#boot span{font:700 clamp(30px,7vw,80px)/1 var(--display);letter-spacing:.05em;color:var(--red)}
+#boot small{font:10px/1 var(--mono);letter-spacing:.4em}
+#boot.gone{opacity:0;visibility:hidden}
+
+/* —— 交互矢量图标 —— */
+.svg-defs{position:absolute;width:0;height:0;overflow:hidden}
+.ico{width:15px;height:15px;display:inline-block;vertical-align:-.18em;flex:none;color:currentColor}
+.lbl svg.pin{width:9px;height:9px;display:block;opacity:.75}

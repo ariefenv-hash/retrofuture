@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#e9e3d4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e9e3d4'/%3E%3Cpath d='M4 26 26 4 26 12 12 26Z' fill='%23cf2b1d'/%3E%3C/svg%3E">
+<title>ОРБИТА-77 · 复古未来主义交互屏保</title>
+<meta name="description" content="复古未来主义 / 构成主义交互桌面屏保：2D 蓝图施工 → 3D 体积连续投影插值，实验田 M3E 组件驱动">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/hud.css">
+</head>
+<body>
+
+<!-- 交互矢量图标：全部以几何路径绘制，不依赖任何字符字形 -->
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-defs" aria-hidden="true">
+  <symbol id="i-volume" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter">
+      <path d="M12 2 21 7 12 12 3 7Z"/><path d="M3 7v10l9 5 9-5V7"/><path d="M12 12v10"/>
+      <path d="M2 22h20" stroke-width="1.4"/>
+    </g><path d="M12 2 21 7 12 12Z" fill="currentColor" opacity=".35"/>
+  </symbol>
+  <symbol id="i-flat" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/>
+      <path d="M12 3v18M3 12h18" stroke-width="1.2"/></g>
+    <rect x="9.5" y="9.5" width="5" height="5" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter">
+      <path d="M4 9V4h5"/><path d="M4.6 4.6A9 9 0 1 1 3 13"/></g>
+    <path d="M4 4 9 4 9 9Z" fill="currentColor" opacity=".5"/>
+  </symbol>
+  <symbol id="i-cruise" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/>
+      <circle cx="12" cy="12" r="4.6"/></g>
+    <path d="M12 12 20 5 14 4Z" fill="currentColor"/>
+    <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24">
+    <path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor"/>
+    <g fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8c2 2 2 6 0 8"/><path d="M19 5c4 4 4 10 0 14"/></g>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24">
+    <path d="M4 4 20 20M20 4 4 20" fill="none" stroke="currentColor" stroke-width="3"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M5 19 19 5M11 5h8v8" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    <path d="M19 3 21 3 21 5Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24">
+    <path d="M12 2v20M2 12h20" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <rect x="9" y="9" width="6" height="6" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24">
+    <path d="m12 1 3.1 7.3 7.9.6-6 5.1 1.9 7.7L12 17.6l-6.9 4.1 1.9-7.7-6-5.1 7.9-.6Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M7 3 18 12 7 21Z" fill="currentColor"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19"/>
+      <path d="M12 2.5v19M2.5 12h19" stroke-width="1.2"/></g>
+    <circle cx="12" cy="12" r="2.4" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-type" viewBox="0 0 24 24">
+    <rect x="2" y="4" width="5" height="16" fill="currentColor"/>
+    <rect x="9.5" y="4" width="5" height="16" fill="currentColor" opacity=".6"/>
+    <rect x="17" y="4" width="5" height="16" fill="currentColor" opacity=".38"/>
+    <path d="M2 10h20M2 15h20" stroke="#e9e3d4" stroke-width="1"/>
+  </symbol>
+</svg>
+
+<canvas id="stage"></canvas>
+<div id="labels"></div>
+
+<!-- 图框与角标 -->
+<div class="frame" aria-hidden="true">
+  <i class="edge e-t"></i><i class="edge e-b"></i><i class="edge e-l"></i><i class="edge e-r"></i>
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <span class="fnum fn-t">0 · 20 · 40 · 60 · 80 · 100 · 120 М</span>
+  <span class="fnum fn-l">ГЕНПЛАН / 总平面</span>
+</div>
+
+<header class="masthead">
+  <div class="mast-l">
+    <div class="kicker">ГОСПЛАН СССР · 1977 · ЛИСТ 01/01</div>
+    <h1>ПРОЕКТ<br><span>«ОРБИТА-77»</span></h1>
+    <div class="mast-zh">轨道-77 号工程 · 城市即纪念碑</div>
+  </div>
+  <div class="mast-r">
+    <div class="status-line"><i class="lamp"></i><span id="status-phase">ПОДГОТОВКА ОСНОВЫ</span></div>
+    <div class="status-sub" id="status-sub">基底放线 · СТРОИТЕЛЬСТВО</div>
+    <div class="pbar"><i id="status-bar"></i></div>
+    <div class="pct"><b id="status-progress">00</b><span>% ВОЗВЕДЕНО</span></div>
+  </div>
+</header>
+
+<div class="vert vert-l" aria-hidden="true">БУДУЩЕЕ УЖЕ ЗДЕСЬ · КРАСНЫЙ КЛИН · 1977</div>
+<div class="vert vert-r" aria-hidden="true">СТАЛЬ · БЕТОН · ОРБИТА · ПЛАН №07</div>
+
+<aside class="index" id="index" aria-label="物件索引"></aside>
+
+<section class="dossier" id="dossier" aria-live="polite"></section>
+
+<footer class="controls">
+  <button id="btn-shift" class="btn main" disabled><svg class="ico"><use href="#i-volume"/></svg> ОБЪЁМ <small>进入体积</small></button>
+  <button id="btn-replay" class="btn"><svg class="ico"><use href="#i-replay"/></svg> ПОВТОР <small>重播构建</small></button>
+  <div class="scene-sw" role="group" aria-label="场景切换">
+    <button data-scene="orbita" class="on"><svg class="ico"><use href="#i-plan"/></svg><b>01</b><span>ГЕНПЛАН</span></button>
+    <button data-scene="slovo"><svg class="ico"><use href="#i-type"/></svg><b>02</b><span>СЛОВО</span></button>
+  </div>
+  <div class="layer-box">
+    <label>СЛОЙ <span>施工层回放</span></label>
+    <input id="layer" type="range" min="0" max="100" value="100">
+  </div>
+  <button id="btn-cruise" class="btn tiny"><svg class="ico"><use href="#i-cruise"/></svg> АВТОПОКАЗ</button>
+  <button id="btn-sound" class="btn tiny"><svg class="ico"><use href="#i-sound"/></svg> ЗВУК</button>
+  <div class="ctrl-note"><span id="lock-note">ЗАМОК · 平面构建动画完成后解锁视角</span><span id="status-mode">ОРТОГОНАЛЬ / 平面</span></div>
+</footer>
+
+<div id="wipe" aria-hidden="true"><i></i><b>ПЕРЕХОД</b></div>
+<div id="boot"><span>ОРБИТА-77</span><small>ЗАГРУЗКА ГЕНПЛАНА / 总图载入</small></div>
+
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

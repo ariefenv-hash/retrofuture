@@ -1,0 +1,177 @@
+{
+  "url": "http://127.0.0.1:8951/",
+  "passed": 34,
+  "total": 34,
+  "results": [
+    {
+      "n": "标题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "n": "boot 已退场",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "n": "引擎启动：施工进度推进",
+      "ok": true,
+      "detail": "100"
+    },
+    {
+      "n": "索引已由引擎生成",
+      "ok": true,
+      "detail": "25"
+    },
+    {
+      "n": "标签层已生成",
+      "ok": true,
+      "detail": "25"
+    },
+    {
+      "n": "画布已绘制非纯色内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "n": "四套字体均已加载",
+      "ok": true,
+      "detail": "IBM Plex Mono|IBM Plex Mono|Oswald|Oswald|Unbounded|Unbounded|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei|Huiwen-HKHei"
+    },
+    {
+      "n": "零原生 range 可见残留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "n": "实验田竖柄滑块在盘",
+      "ok": true,
+      "detail": "[{\"w\":4,\"h\":32,\"bg\":\"rgb(186, 26, 16)\"}]"
+    },
+    {
+      "n": "6dp 断隙真值 16px",
+      "ok": true,
+      "detail": "gap=16"
+    },
+    {
+      "n": "3 枚表达性开关",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "n": "涟漪 surface 挂载 canvas",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "n": "场景按钮也带涟漪 canvas",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "n": "Tailwind utilities 生效（涟漪 canvas 绝对定位）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "n": "M3 主题变量注入",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "n": "10 套取色方案可选项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "n": "主按钮触发转场 wipe",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "n": "投影状态切到体积",
+      "ok": true,
+      "detail": "ПЕРСПЕКТИВА / 体积"
+    },
+    {
+      "n": "主按钮文案随引擎切换",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "n": "场景切换改写标题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "n": "场景切换回到平面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "n": "施工层回放改变进度",
+      "ok": true,
+      "detail": "45"
+    },
+    {
+      "n": "取色方案改变强调色",
+      "ok": true,
+      "detail": "#BA1A10 -> #C00001"
+    },
+    {
+      "n": "方案写入 M3 变量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "n": "静置进入屏保态",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "n": "屏保态控制台淡出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "n": "屏保角标仍在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "n": "输入唤醒控制台",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "n": "375px 零横向溢出",
+      "ok": true,
+      "detail": "over=0"
+    },
+    {
+      "n": "768px 零横向溢出",
+      "ok": true,
+      "detail": "over=0"
+    },
+    {
+      "n": "1440px 零横向溢出",
+      "ok": true,
+      "detail": "over=0"
+    },
+    {
+      "n": "零 pageerror",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "n": "零请求失败",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "n": "零 HTTP≥400",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
