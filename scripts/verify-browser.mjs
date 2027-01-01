@@ -69,12 +69,15 @@ ck('M3 主题变量注入', await p.evaluate(() =>
   getComputedStyle(document.documentElement).getPropertyValue('--m3-primary').trim().startsWith('#')));
 ck('10 套取色方案可选项', await p.locator('.rf-select option').count() === 10);
 
-// 重播箭头方向：逆时针回环弧（sweep=0）+ 右上箭头头部，二者方向一致
+// 重播箭头方向：逆时针回环弧（sweep=0）+ 右上「┐」折角 + 三角斜边落在横边末端
 const replayPaths = await p.locator('#i-replay path').evaluateAll(els => els.map(e => e.getAttribute('d')));
 ck('ПОВТОР 箭头为逆时针回环', replayPaths.some(d => /A9 9 0 1 0 21 13/.test(d || '')),
   replayPaths.join(' | '));
-ck('ПОВТОР 箭头头部在右上', replayPaths.some(d => /^M20 4 15 4 15 9Z/.test(d || '')) &&
-  replayPaths.some(d => /^M20 9V4h-5/.test(d || '')));
+ck('ПОВТОР 箭头头部在右上', replayPaths.some(d => /^M20 9V4h-5/.test(d || '')));
+ck('ПОВТОР 折角正确：斜边 (15,4)→(20,9)，尖朝左',
+  replayPaths.some(d => /^M20 4 15 4 20 9Z/.test(d || '')) &&
+  !replayPaths.some(d => /^M20 4 15 4 15 9Z/.test(d || '')),
+  replayPaths.join(' | '));
 
 // —— 引擎交互（经实验田组件桥接） ——
 await p.locator('.rf-main').click();
