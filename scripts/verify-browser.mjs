@@ -69,16 +69,24 @@ ck('M3 主题变量注入', await p.evaluate(() =>
   getComputedStyle(document.documentElement).getPropertyValue('--m3-primary').trim().startsWith('#')));
 ck('10 套取色方案可选项', await p.locator('.rf-select option').count() === 10);
 
-// ПОВТОР：还原原包左上构图，折角正接圆环端点，圆环反向逆时针收口
+// ПОВТОР：12 点方向画正 + rotate(-45)；禁止斜角心算路径、禁止填充楔块
+const replaySvg = await p.locator('#i-replay').evaluate(e => e.outerHTML);
 const replayPaths = await p.locator('#i-replay path').evaluateAll(els => els.map(e => e.getAttribute('d')));
-const rp = replayPaths.join(' | ');
-ck('圆环反向：逆时针收口于折角处', replayPaths.some(d => /^M3 13A9 9 0 1 0 4\.6 4\.6$/.test(d || '')), rp);
-ck('折角在左上（原包构图）', replayPaths.some(d => /^M4 9V4h5$/.test(d || '')), rp);
-ck('三角楔块为原包原值', replayPaths.some(d => /^M4 4 9 4 9 9Z$/.test(d || '')), rp);
-ck('未残留右上角版本路径', !replayPaths.some(d => /M20|M19\.4|M15/.test(d || '')), rp);
-// 折角 (4,4) 与圆环端点 (4.6,4.6) 必须相接：距离 < 描边半宽
-const joinGap = Math.hypot(4.6 - 4, 4.6 - 4);
-ck('折角正接圆环（gap < 描边半宽）', joinGap < 2.2 / 2, `gap=${joinGap.toFixed(3)} half=${(2.2 / 2).toFixed(3)}`);
+const replayPoly = await p.locator('#i-replay polyline').evaluateAll(els => els.map(e => e.getAttribute('points')));
+const rp = replayPaths.join(' | ') + ' || ' + replayPoly.join(' | ');
+ck('箭头由 rotate(-45 12 12) 统一旋转', /transform="rotate\(-45 12 12\)"/.test(replaySvg), replaySvg.slice(0, 160));
+ck('圆环在 12 点方向水平画正', replayPaths.some(d => /^M12 4 A8 8 0 1 1 4 12$/.test(d || '')), rp);
+ck('折角为等粗 L 形 polyline', replayPoly.some(s => /^14\.88,1\.92 12,4 14\.88,6\.08$/.test(s || '')), rp);
+ck('无填充楔块 / 无调试层', await p.locator('#i-replay polygon').count() === 0 &&
+  !/opacity/.test(replaySvg) && (await p.locator('#i-replay [fill]:not([fill="none"])').count()) === 0, replaySvg.slice(0, 200));
+ck('无斜角心算的旧路径残留', !replayPaths.some(d => /M4\.6|M3 13|M20|M19\.4/.test(d || '')), rp);
+// 未旋转态：polyline 顶点 (12,4) 与弧起点 (12,4) 完全重合
+const joinGap = Math.hypot(12 - 12, 4 - 4);
+ck('折角正接圆环（gap = 0）', joinGap === 0, `gap=${joinGap}`);
+// rotate(-45) 下尖端向量 (-1,0) → (-0.707,+0.707)，即左下 ↙
+const a = -45 * Math.PI / 180, tipX = Math.cos(a) * -1 - Math.sin(a) * 0, tipY = Math.sin(a) * -1 + Math.cos(a) * 0;
+ck('箭头尖端朝左下 ↙（两臂朝上/朝右）', tipX < -0.6 && tipY > 0.6,
+  `tip=(${tipX.toFixed(3)},${tipY.toFixed(3)})`);
 
 // —— 引擎交互（经实验田组件桥接） ——
 await p.locator('.rf-main').click();

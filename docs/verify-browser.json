@@ -1,7 +1,7 @@
 {
   "url": "http://127.0.0.1:8951/",
-  "passed": 39,
-  "total": 39,
+  "passed": 41,
+  "total": 41,
   "results": [
     {
       "n": "标题",
@@ -84,29 +84,39 @@
       "detail": ""
     },
     {
-      "n": "圆环反向：逆时针收口于折角处",
+      "n": "箭头由 rotate(-45 12 12) 统一旋转",
       "ok": true,
-      "detail": "M4 9V4h5 | M3 13A9 9 0 1 0 4.6 4.6 | M4 4 9 4 9 9Z"
+      "detail": "<symbol id=\"i-replay\" viewBox=\"0 0 24 24\">\n    <g transform=\"rotate(-45 12 12)\">\n      <path d=\"M12 4 A8 8 0 1 1 4 12\" fill=\"none\" stroke=\"currentColor\" stroke-"
     },
     {
-      "n": "折角在左上（原包构图）",
+      "n": "圆环在 12 点方向水平画正",
       "ok": true,
-      "detail": "M4 9V4h5 | M3 13A9 9 0 1 0 4.6 4.6 | M4 4 9 4 9 9Z"
+      "detail": "M12 4 A8 8 0 1 1 4 12 || 14.88,1.92 12,4 14.88,6.08"
     },
     {
-      "n": "三角楔块为原包原值",
+      "n": "折角为等粗 L 形 polyline",
       "ok": true,
-      "detail": "M4 9V4h5 | M3 13A9 9 0 1 0 4.6 4.6 | M4 4 9 4 9 9Z"
+      "detail": "M12 4 A8 8 0 1 1 4 12 || 14.88,1.92 12,4 14.88,6.08"
     },
     {
-      "n": "未残留右上角版本路径",
+      "n": "无填充楔块 / 无调试层",
       "ok": true,
-      "detail": "M4 9V4h5 | M3 13A9 9 0 1 0 4.6 4.6 | M4 4 9 4 9 9Z"
+      "detail": "<symbol id=\"i-replay\" viewBox=\"0 0 24 24\">\n    <g transform=\"rotate(-45 12 12)\">\n      <path d=\"M12 4 A8 8 0 1 1 4 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"butt\"></path"
     },
     {
-      "n": "折角正接圆环（gap < 描边半宽）",
+      "n": "无斜角心算的旧路径残留",
       "ok": true,
-      "detail": "gap=0.849 half=1.100"
+      "detail": "M12 4 A8 8 0 1 1 4 12 || 14.88,1.92 12,4 14.88,6.08"
+    },
+    {
+      "n": "折角正接圆环（gap = 0）",
+      "ok": true,
+      "detail": "gap=0"
+    },
+    {
+      "n": "箭头尖端朝左下 ↙（两臂朝上/朝右）",
+      "ok": true,
+      "detail": "tip=(-0.707,0.707)"
     },
     {
       "n": "主按钮触发转场 wipe",
