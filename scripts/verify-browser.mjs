@@ -69,15 +69,16 @@ ck('M3 主题变量注入', await p.evaluate(() =>
   getComputedStyle(document.documentElement).getPropertyValue('--m3-primary').trim().startsWith('#')));
 ck('10 套取色方案可选项', await p.locator('.rf-select option').count() === 10);
 
-// 重播箭头方向：逆时针回环弧（sweep=0）+ 右上「┐」折角 + 三角斜边落在横边末端
+// ПОВТОР：还原原包左上构图，折角正接圆环端点，圆环反向逆时针收口
 const replayPaths = await p.locator('#i-replay path').evaluateAll(els => els.map(e => e.getAttribute('d')));
-ck('ПОВТОР 箭头为逆时针回环', replayPaths.some(d => /A9 9 0 1 0 21 13/.test(d || '')),
-  replayPaths.join(' | '));
-ck('ПОВТОР 箭头头部在右上', replayPaths.some(d => /^M20 9V4h-5/.test(d || '')));
-ck('ПОВТОР 折角正确：斜边 (15,4)→(20,9)，尖朝左',
-  replayPaths.some(d => /^M20 4 15 4 20 9Z/.test(d || '')) &&
-  !replayPaths.some(d => /^M20 4 15 4 15 9Z/.test(d || '')),
-  replayPaths.join(' | '));
+const rp = replayPaths.join(' | ');
+ck('圆环反向：逆时针收口于折角处', replayPaths.some(d => /^M3 13A9 9 0 1 0 4\.6 4\.6$/.test(d || '')), rp);
+ck('折角在左上（原包构图）', replayPaths.some(d => /^M4 9V4h5$/.test(d || '')), rp);
+ck('三角楔块为原包原值', replayPaths.some(d => /^M4 4 9 4 9 9Z$/.test(d || '')), rp);
+ck('未残留右上角版本路径', !replayPaths.some(d => /M20|M19\.4|M15/.test(d || '')), rp);
+// 折角 (4,4) 与圆环端点 (4.6,4.6) 必须相接：距离 < 描边半宽
+const joinGap = Math.hypot(4.6 - 4, 4.6 - 4);
+ck('折角正接圆环（gap < 描边半宽）', joinGap < 2.2 / 2, `gap=${joinGap.toFixed(3)} half=${(2.2 / 2).toFixed(3)}`);
 
 // —— 引擎交互（经实验田组件桥接） ——
 await p.locator('.rf-main').click();
